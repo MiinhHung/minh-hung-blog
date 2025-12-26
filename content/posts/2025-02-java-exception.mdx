@@ -1,0 +1,50 @@
+---
+title: "Exception trong Java: try/catch, checked vs unchecked"
+date: "2025-02-04"
+excerpt: "Giải thích ngoại lệ trong Java: try/catch/finally, throw/throws và phân biệt checked vs unchecked."
+tags: ["java", "exception"]
+---
+
+## 1) try/catch/finally
+`try/catch` dùng để bắt lỗi, `finally` luôn chạy dù có lỗi hay không.
+
+```java
+try {
+  int x = 10 / 0;
+} catch (ArithmeticException e) {
+  System.out.println("Lỗi chia cho 0");
+} finally {
+  System.out.println("Luôn chạy");
+}
+2) throw và throws
+throw: ném lỗi tại chỗ (bạn tự tạo lỗi)
+throws: khai báo method có thể ném lỗi để bên gọi xử lý
+Ví dụ throws:
+
+Java
+
+import java.io.IOException;
+
+void readFile() throws IOException {
+  // đọc file...
+}
+Ví dụ throw:
+
+Java
+
+void setAge(int age) {
+  if (age < 0) throw new IllegalArgumentException("Age không hợp lệ");
+}
+3) Checked vs Unchecked
+Checked exception: compiler bắt buộc bạn xử lý (vd: IOException)
+Unchecked exception: runtime mới phát hiện (vd: NullPointerException, ArithmeticException)
+Nói ngắn gọn:
+
+Checked: phải try/catch hoặc throws
+Unchecked: không bắt buộc, nhưng nên xử lý hợp lý
+4) Tip thực tế khi code
+Đừng dùng exception để điều khiển luồng bình thường.
+Message lỗi nên rõ ràng, dễ debug.
+Chỉ catch những lỗi bạn xử lý được; nếu không thì throw ra ngoài.
+Kết luận
+Hiểu đúng exception giúp bạn viết code Java ổn định hơn và debug nhanh hơn rất nhiều.

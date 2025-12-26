@@ -1,0 +1,26 @@
+---
+title: "Cấu trúc Next.js App Router mình hay dùng (dễ mở rộng)"
+date: "2025-01-23"
+excerpt: "Gợi ý cấu trúc thư mục cho portfolio/blog: app routes, components, lib data, content posts."
+tags: ["nextjs", "structure", "clean-code"]
+---
+
+## Mục tiêu
+Mình thích cấu trúc:
+- Dễ đọc
+- Dễ thêm feature
+- Tách server/client rõ ràng
+
+## Gợi ý structure
+- `app/`: routes (home, blog, blog/[slug])
+- `components/`: UI component
+- `lib/`: data & helpers (profile, posts)
+- `content/posts/`: bài viết mdx
+- `public/`: ảnh
+
+## Quy tắc mình hay dùng
+- Component có state → `"use client"`
+- Code đọc file / gọi DB → server
+- Data profile để trong `lib/profile.ts` để chỉnh nhanh
+
+Cấu trúc rõ giúp bạn không bị “vỡ project” khi thêm nhiều thứ.

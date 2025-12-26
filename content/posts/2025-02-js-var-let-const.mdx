@@ -1,0 +1,45 @@
+---
+title: "JavaScript: var/let/const và scope"
+date: "2025-02-05"
+excerpt: "Phân biệt var/let/const, scope theo block/function và các lỗi hay gặp khi dùng var."
+tags: ["javascript", "beginner"]
+---
+
+## 1) var (function scope)
+`var` có phạm vi theo **function**, không phải theo block `{ }`.
+Vì vậy nó dễ gây bug, nhất là khi dùng trong vòng lặp.
+
+```js
+for (var i = 0; i < 3; i++) {}
+console.log(i); // 3 (vẫn tồn tại ngoài vòng lặp)
+Ngoài ra var còn có hoisting (được “kéo lên đầu” phạm vi), nên đôi khi code chạy khác kỳ vọng.
+
+2) let (block scope)
+let có phạm vi theo block { }, nên an toàn hơn.
+
+JavaScript
+
+for (let i = 0; i < 3; i++) {}
+// console.log(i); // lỗi: i is not defined
+3) const (block scope + không cho gán lại)
+const cũng là block scope, và không cho gán lại biến.
+
+JavaScript
+
+const x = 10;
+// x = 20; // lỗi
+Nhưng lưu ý: với object/array, bạn vẫn sửa được thuộc tính/phần tử vì bạn không đổi “tham chiếu”:
+
+JavaScript
+
+const user = { name: "Hung" };
+user.name = "Minh Hung"; // OK
+
+const arr = [1, 2];
+arr.push(3); // OK
+4) Nên dùng cái nào?
+Mặc định dùng const
+Khi cần gán lại giá trị → dùng let
+Tránh var trong code hiện đại (trừ khi bạn thật sự hiểu rõ lý do dùng)
+Kết luận
+Dùng const/let giúp code ổn định hơn, ít bug scope hơn và dễ maintain hơn.

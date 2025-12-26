@@ -1,0 +1,39 @@
+---
+title: "Deploy Next.js lên Vercel nhanh gọn (kèm lỗi hay gặp)"
+date: "2025-01-24"
+excerpt: "Các bước deploy Next.js lên Vercel và một số lỗi hay gặp: build fail, env, routing."
+tags: ["nextjs", "vercel", "deploy"]
+---
+
+## Bước 1: Push lên GitHub
+- Tạo repo
+- Push code lên branch main
+
+## Bước 2: Import vào Vercel
+- Vercel → Add New Project
+- Import repo từ GitHub
+- Framework: Next.js (auto)
+
+## Bước 3: Env (nếu có)
+Nếu có biến môi trường:
+- Settings → Environment Variables
+- Add key/value
+- Redeploy
+
+## Bước 4: Deploy
+Bấm Deploy, chờ build xong là có link `.vercel.app`.
+
+## Lỗi hay gặp
+### 1) Build error do dùng `fs` ở client
+- `node:fs` chỉ chạy server
+- Đảm bảo code đọc file chỉ nằm trong server component
+
+### 2) Link anchor không chạy khi ở trang khác
+Nếu navbar dùng `#about`, ở `/blog` sẽ không về home.
+Dùng `/#about` để về đúng section.
+
+### 3) Ảnh không hiện
+- Bỏ ảnh vào `/public`
+- Dùng đường dẫn `/ten-anh.jpg`
+
+Deploy xong nhớ mở trên điện thoại kiểm tra lần cuối.

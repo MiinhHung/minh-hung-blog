@@ -1,0 +1,81 @@
+---
+title: "JavaScript: DOM events và bubbling/capturing"
+date: "2025-02-08"
+excerpt: "Hiểu cơ chế event trong DOM: bubbling/capturing, stopPropagation và event delegation."
+tags: ["javascript", "dom"]
+---
+
+## 1) Event là gì?
+Event là “sự kiện” xảy ra trên trang web: click, input, submit, scroll...
+
+Ví dụ bắt sự kiện click:
+
+```js
+button.addEventListener("click", () => {
+  console.log("Clicked!");
+});
+2) Bubbling (nổi bọt)
+Bubbling nghĩa là: khi bạn click vào phần tử con, event sẽ chạy ở con trước, sau đó “nổi lên” phần tử cha.
+
+Ví dụ HTML:
+
+HTML
+
+<div id="parent">
+  <button id="child">Click</button>
+</div>
+JS:
+
+JavaScript
+
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
+parent.addEventListener("click", () => console.log("parent"));
+child.addEventListener("click", () => console.log("child"));
+Khi click vào button, bạn sẽ thấy:
+
+child
+rồi parent
+3) Capturing (bắt từ trên xuống)
+Mặc định addEventListener dùng bubbling. Nếu muốn capturing, bạn truyền option { capture: true }.
+
+JavaScript
+
+parent.addEventListener(
+  "click",
+  () => console.log("parent capture"),
+  { capture: true }
+);
+4) stopPropagation dùng khi nào?
+stopPropagation() chặn event “nổi lên” cha.
+
+JavaScript
+
+child.addEventListener("click", (e) => {
+  e.stopPropagation();
+  console.log("only child");
+});
+Chỉ dùng khi thật sự cần, vì có thể làm khó debug.
+
+5) Event delegation (rất hay dùng)
+Khi bạn có danh sách nhiều item, thay vì gắn event cho từng item, bạn gắn 1 event ở cha.
+
+HTML
+
+<ul id="list">
+  <li data-id="1">Item 1</li>
+  <li data-id="2">Item 2</li>
+</ul>
+JavaScript
+
+const list = document.getElementById("list");
+
+list.addEventListener("click", (e) => {
+  const item = e.target.closest("li[data-id]");
+  if (!item) return;
+  console.log("Clicked id:", item.dataset.id);
+});
+Kết luận
+Bubbling là mặc định và rất quan trọng.
+Delegation giúp code gọn và tối ưu hơn khi danh sách dài.

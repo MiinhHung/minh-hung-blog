@@ -1,0 +1,44 @@
+---
+title: "Checklist UI Responsive (mình hay dùng khi làm web)"
+date: "2025-01-25"
+excerpt: "Một checklist nhỏ giúp giao diện đẹp và dễ dùng trên điện thoại: spacing, font, grid, button, hình ảnh."
+tags: ["ui", "responsive", "frontend"]
+---
+
+## 1) Font và line-height
+- Text body: 14–16px là dễ đọc
+- Line-height: 1.6–1.9
+- Không để đoạn quá dài: giới hạn width hoặc chia layout
+
+## 2) Spacing
+- Mobile cần padding rõ ràng (16–20px)
+- Khoảng cách giữa section: 16–24px
+- Card: có padding, bo góc vừa phải
+
+## 3) Grid và breakpoint
+- Desktop 2–3 cột → Mobile 1 cột
+- Tránh card quá thấp trên mobile (khó đọc)
+- Ưu tiên `max-width` cho container
+
+## 4) Button/CTA
+- Nút bấm đủ lớn (cao ~40px trở lên)
+- CTA chính nổi bật hơn CTA phụ
+- Đặt CTA gần nơi người đọc cần quyết định
+
+## 5) Hình ảnh
+- Dùng ảnh đúng tỉ lệ, tránh méo
+- Ảnh lớn nên nén (WebP nếu được)
+- Trên mobile, ảnh không nên đẩy text xuống quá sâu
+
+## 6) Hover không quan trọng bằng Tap
+Trên điện thoại **không có hover**.
+Nếu có preview bằng hover (desktop) thì mobile nên:
+- Click mở modal
+- Hoặc hiển thị dạng accordion
+
+## 7) Test nhanh
+- Chrome devtools: iPhone SE / iPhone 14 / iPad
+- Zoom 125% để xem có vỡ layout không
+- Scroll từ đầu tới cuối: có section nào “trống” hoặc khó hiểu không?
+
+Checklist này giúp web nhìn “chuyên nghiệp” ngay cả khi nội dung đơn giản.

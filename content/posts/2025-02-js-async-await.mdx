@@ -1,0 +1,55 @@
+---
+title: "JavaScript: async/await hiểu đúng trong 10 phút"
+date: "2025-02-06"
+excerpt: "Giải thích async/await, Promise và cách xử lý lỗi khi gọi API. Có ví dụ dễ áp dụng."
+tags: ["javascript", "async", "api"]
+---
+
+## 1) Promise là gì?
+Promise là một “lời hứa” rằng một tác vụ bất đồng bộ (như gọi API) sẽ:
+- thành công (`resolve`) hoặc
+- thất bại (`reject`)
+
+## 2) async/await giúp code dễ đọc hơn
+Thay vì viết `.then()` nhiều tầng, `async/await` giúp code nhìn giống code đồng bộ.
+
+```js
+async function loadUser() {
+  const res = await fetch("https://api.example.com/user");
+  const data = await res.json();
+  return data;
+}
+3) Xử lý lỗi chuẩn với try/catch
+Gọi API có thể lỗi (mất mạng, server lỗi, 404…). Nên dùng try/catch.
+
+JavaScript
+
+async function load() {
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("Request failed");
+    return await res.json();
+  } catch (err) {
+    console.error("Fetch error:", err);
+    return null;
+  }
+}
+4) Chạy song song để nhanh hơn
+Nếu bạn cần gọi nhiều API độc lập, đừng await từng cái một.
+
+JavaScript
+
+async function loadAll() {
+  const [aRes, bRes] = await Promise.all([
+    fetch("/api/a"),
+    fetch("/api/b"),
+  ]);
+
+  const [a, b] = await Promise.all([aRes.json(), bRes.json()]);
+  return { a, b };
+}
+5) Lỗi hay gặp
+Quên await res.json() → nhận Promise thay vì dữ liệu
+Quên kiểm tra res.ok → API lỗi nhưng vẫn parse JSON gây bug
+Kết luận
+async/await giúp code gọn và dễ đọc hơn, nhưng vẫn phải xử lý lỗi và tối ưu gọi API hợp lý.

@@ -1,0 +1,49 @@
+---
+title: "JavaScript: Array methods hay dùng (map/filter/reduce)"
+date: "2025-02-07"
+excerpt: "Tổng hợp map/filter/reduce + mẹo code gọn, dễ đọc khi xử lý mảng."
+tags: ["javascript", "functional"]
+---
+
+## 1) map: biến đổi mảng
+`map` tạo ra **mảng mới** từ mảng cũ bằng cách biến đổi từng phần tử.
+
+```js
+const nums = [1, 2, 3];
+const squares = nums.map(n => n * n);
+console.log(squares); // [1, 4, 9]
+Khi nào dùng:
+
+Cần đổi format dữ liệu (API → UI)
+Tạo list hiển thị (name list, card list…)
+2) filter: lọc phần tử
+filter tạo ra mảng mới chỉ chứa phần tử thỏa điều kiện.
+
+JavaScript
+
+const nums = [1, 2, 3, 4, 5];
+const even = nums.filter(n => n % 2 === 0);
+console.log(even); // [2, 4]
+Khi nào dùng:
+
+Lọc theo category/tag/status
+Lọc danh sách theo search
+3) reduce: gộp thành 1 giá trị
+reduce dùng để “gộp” mảng thành 1 kết quả.
+
+JavaScript
+
+const nums = [1, 2, 3];
+const sum = nums.reduce((acc, n) => acc + n, 0);
+console.log(sum); // 6
+Ví dụ thực tế:
+
+Tính tổng tiền trong giỏ hàng
+Tính tổng thu/chi
+Gom nhóm dữ liệu (group by)
+4) Mẹo viết dễ đọc
+Nếu map/filter đủ dùng thì ưu tiên, đừng lạm dụng reduce.
+Đặt tên biến rõ: totalIncome, activeUsers…
+Tránh chain quá dài nếu khó đọc (tách bước ra).
+Kết luận
+3 hàm này giúp code xử lý mảng gọn và sạch hơn rất nhiều trong JavaScript.

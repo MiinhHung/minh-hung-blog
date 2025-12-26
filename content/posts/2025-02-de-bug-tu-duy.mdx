@@ -1,0 +1,73 @@
+---
+title: "Tư duy debug: 7 bước xử lý lỗi nhanh (áp dụng cho Java & JavaScript)"
+date: "2025-02-10"
+excerpt: "Một quy trình debug đơn giản nhưng hiệu quả: tái hiện lỗi, khoanh vùng, log đúng chỗ, và sửa không làm phát sinh bug mới."
+tags: ["debug", "java", "javascript"]
+---
+
+## Vì sao debug là kỹ năng quan trọng?
+Viết code xong chưa chắc chạy đúng. Người viết code giỏi là người **debug nhanh**, hiểu nguyên nhân và sửa gọn.
+
+Bài này là quy trình mình hay dùng cho cả Java và JavaScript.
+
+## Bước 1: Tái hiện lỗi (reproduce)
+- Lỗi xảy ra khi nào? (bấm nút nào, nhập gì)
+- Có ổn định không hay lúc được lúc không?
+- Có xảy ra trên máy khác không?
+
+Nếu không tái hiện được, rất khó sửa.
+
+## Bước 2: Đọc lỗi thật kỹ
+**Java**
+- Nhìn `Exception name` (NullPointerException, IllegalArgumentException…)
+- Nhìn `stack trace` dòng nào là nguồn gốc
+
+**JavaScript**
+- Xem console: lỗi gì, file nào, line nào
+- Nếu là fetch/API: xem tab Network
+
+## Bước 3: Khoanh vùng phạm vi (narrow down)
+Hỏi: “Lỗi nằm ở input, xử lý, hay output?”
+- Input: dữ liệu người dùng / dữ liệu API
+- Xử lý: logic, điều kiện, vòng lặp
+- Output: render UI, format, hiển thị
+
+## Bước 4: Log đúng chỗ (không log bừa)
+Log tối thiểu nhưng đủ thông tin:
+
+**JavaScript**
+```js
+console.log("input:", input);
+console.log("state:", state);
+console.log("response:", res.status);
+Java
+
+Java
+
+System.out.println("input=" + input);
+Mẹo: log trước và sau đoạn nghi ngờ để xem “đứt” ở đâu.
+
+Bước 5: Tạo case nhỏ nhất gây lỗi
+Giảm dần dữ liệu/phạm vi cho tới khi còn “case nhỏ nhất” vẫn gây lỗi.
+Case càng nhỏ thì fix càng nhanh.
+
+Bước 6: Sửa + thêm kiểm tra tránh tái phát
+Sau khi fix:
+
+Thêm validate input (null/empty/format)
+Thêm guard clause (fail fast)
+Với JS: check res.ok, check null
+Với Java: tránh NPE bằng kiểm tra null hoặc dùng Optional (khi phù hợp)
+Ví dụ guard clause (JS):
+
+JavaScript
+
+if (!user) return;
+Bước 7: Test lại và tránh tạo bug mới
+Test tối thiểu:
+
+đường dẫn gây lỗi (đã fix)
+1–2 luồng liên quan (để chắc không vỡ chỗ khác)
+Kết luận
+Debug nhanh không phải do “hên”, mà do quy trình:
+Tái hiện → đọc lỗi → khoanh vùng → log đúng → case nhỏ nhất → fix + guard → test lại.

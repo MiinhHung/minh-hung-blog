@@ -1,0 +1,73 @@
+---
+title: "OOP trong Java: 4 tính chất + ví dụ dễ hiểu"
+date: "2025-02-02"
+excerpt: "Tóm tắt OOP trong Java: Encapsulation, Inheritance, Polymorphism, Abstraction kèm ví dụ ngắn."
+tags: ["java", "oop"]
+---
+
+## 1) Encapsulation (Đóng gói)
+Mục tiêu: ẩn dữ liệu, chỉ cho phép truy cập qua method.
+
+```java
+class User {
+  private String name;
+
+  public String getName() { return name; }
+  public void setName(String name) { this.name = name; }
+}
+##2) Inheritance (Kế thừa)
+Class con kế thừa thuộc tính/hành vi từ class cha.
+class Animal {
+  void speak() { System.out.println("..."); }
+}
+
+class Dog extends Animal {
+  @Override void speak() { System.out.println("Gâu gâu"); }
+}
+##3) Polymorphism (Đa hình)
+Một interface/kiểu cha có thể trỏ tới nhiều kiểu con.
+
+Java
+
+Animal a = new Dog();
+a.speak(); // "Gâu gâu"
+##4) Abstraction (Trừu tượng)
+Chỉ tập trung vào “cái gì”, ẩn “làm như thế nào”.
+
+Java
+
+interface Payment {
+  void pay(int amount);
+}
+
+class MomoPayment implements Payment {
+  public void pay(int amount) { System.out.println("Pay via Momo: " + amount); }
+}
+Mẹo học nhanh
+OOP = mô hình hóa thế giới thật.
+Viết nhiều project nhỏ: quản lý sinh viên, giỏ hàng, đặt vé…
+text
+
+
+---
+
+## 3) Java Collections: List/Set/Map dùng khi nào?
+**File:** `content/posts/2025-02-java-collections-list-set-map.mdx`
+
+```mdx
+---
+title: "Java Collections: List/Set/Map dùng khi nào?"
+date: "2025-02-03"
+excerpt: "Tổng hợp nhanh List/Set/Map trong Java và tình huống dùng phù hợp. Có ví dụ ngắn."
+tags: ["java", "collections"]
+---
+
+## List (có thứ tự, cho phép trùng)
+Dùng khi bạn cần:
+- Lưu danh sách theo thứ tự (to-do list)
+- Cho phép trùng lặp
+
+```java
+List<String> names = new ArrayList<>();
+names.add("Hung");
+names.add("Hung"); // OK

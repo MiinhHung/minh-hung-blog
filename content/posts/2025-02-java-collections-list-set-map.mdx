@@ -1,0 +1,16 @@
+---
+title: "Java Collections: List/Set/Map dùng khi nào?"
+date: "2025-02-03"
+excerpt: "Tổng hợp nhanh List/Set/Map trong Java và tình huống dùng phù hợp. Có ví dụ ngắn."
+tags: ["java", "collections"]
+---
+
+## List (có thứ tự, cho phép trùng)
+Dùng khi bạn cần lưu danh sách theo thứ tự và chấp nhận trùng lặp.
+
+```java
+import java.util.*;
+
+List<String> names = new ArrayList<>();
+names.add("Hung");
+names.add("Hung"); // OK (trùng)

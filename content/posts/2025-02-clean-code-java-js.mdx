@@ -1,0 +1,51 @@
+---
+title: "Tư duy viết code sạch cho Java & JavaScript"
+date: "2025-02-09"
+excerpt: "Nguyên tắc code sạch áp dụng cho cả Java và JavaScript: đặt tên, tách hàm, tránh lặp, xử lý lỗi."
+tags: ["clean-code", "java", "javascript"]
+---
+
+## 1) Đặt tên rõ ràng
+Tên tốt giúp đọc code nhanh hơn rất nhiều.
+- `getUser()` tốt hơn `get()`
+- `isValidEmail` tốt hơn `check()`
+- `calculateTotal()` tốt hơn `calc()`
+
+## 2) Hàm ngắn và làm 1 việc
+Nếu 1 hàm làm quá nhiều việc (validate + xử lý + gọi API + format…), bạn nên tách nhỏ.
+Ví dụ: tách `validateInput()`, `saveToDb()`, `formatResponse()`.
+
+## 3) Tránh lặp logic
+Khi bạn copy/paste cùng 1 đoạn 2–3 lần, hãy tách ra thành:
+- Java: method trong class util/service
+- JavaScript: function trong `utils/`
+
+## 4) Validate input sớm (Fail fast)
+Kiểm tra điều kiện ngay đầu hàm giúp code gọn và ít bug:
+
+```js
+function submit(email) {
+  if (!email) return "Thiếu email";
+  // xử lý tiếp...
+}
+##5) Xử lý lỗi hợp lý
+Java: dùng exception đúng chỗ, message rõ ràng
+JavaScript: try/catch khi gọi API, báo lỗi phù hợp cho người dùng
+JavaScript
+
+async function loadData() {
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("Request failed");
+    return await res.json();
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+Kết luận
+Code sạch không phải là “viết cho sang”, mà là để:
+
+dễ đọc lại sau này
+dễ sửa, dễ mở rộng
+người khác vào project cũng hiểu nhanh
