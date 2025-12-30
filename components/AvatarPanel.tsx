@@ -37,18 +37,18 @@ export default function AvatarPanel({ onOpenQr }: { onOpenQr: () => void }) {
         </div>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
-  <button className="btn btnPrimary" onClick={onOpenQr}>Kết nối với mình</button>
-  <a className="btn" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-  <a className="btn" href={profile.facebook} target="_blank" rel="noreferrer">Facebook</a>
-  <a className="btn" href={profile.zaloLink} target="_blank" rel="noreferrer">Zalo</a>
+  <a className="btn btnPrimary" href={profile.github} target="_blank" rel="noreferrer">
+    GitHub
+  </a>
+  <a className="btn" href={profile.facebook} target="_blank" rel="noreferrer">
+    Facebook
+  </a>
+  <a className="btn" href={profile.zaloLink} target="_blank" rel="noreferrer">
+    Zalo
+  </a>
 </div>
 
-        <div className="qrBox">
-          <div className="small" style={{ margin: 0 }}>
-            Quét QR để lưu liên hệ (vCard) • Email/Facebook/Zalo
-          </div>
-          <button className="btn" onClick={onOpenQr}>Mở QR</button>
-        </div>
+        
       </div>
     </motion.aside>
   );

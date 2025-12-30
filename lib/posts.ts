@@ -62,3 +62,16 @@ export function getPostBySlug(slug: string): { meta: PostMeta; content: string }
 
   return { meta, content };
 }
+function shuffle<T>(arr: T[]) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function getRandomPosts(limit = 10) {
+  const posts = getAllPosts();
+  return shuffle(posts).slice(0, limit);
+}

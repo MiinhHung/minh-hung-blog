@@ -12,8 +12,7 @@ export default function HomeClient() {
   return (
     <>
       <div className="gridHero" style={{ marginTop: 16 }}>
-        <motion.div
-          className="card glass"
+        <motion.div className="card glass heroCard"
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: "easeOut" }}

@@ -55,7 +55,7 @@ projects: [
     desc: "Website giới thiệu/bán đồng hồ (hoàn thiện). Tập trung UI gọn gàng, responsive và trải nghiệm người dùng.",
     tags: ["Frontend", "Responsive UI", "HTML/CSS", "JavaScript"],
     source: "https://github.com/MiinhHung/HTHwatches",
-    
+    demoVideo: "https://www.youtube.com/watch?v=JF96Eorq4tM",
     status: "Completed",
   },
   {

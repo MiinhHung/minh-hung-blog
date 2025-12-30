@@ -1,4 +1,12 @@
+"use client";
+
+import Link from "next/link";
+import { useTheme } from "next-themes";
+
 export default function Navbar() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = (resolvedTheme ?? "dark") === "dark";
+
   return (
     <div className="nav">
       <div className="container navInner">
@@ -8,14 +16,23 @@ export default function Navbar() {
         </div>
 
         <div className="navLinks">
-            <a className="btn" href="#blog">Blog</a>
-          <a className="btn" href="#about">Giới thiệu</a>
-          <a className="btn" href="#skills">Kỹ năng</a>
-          <a className="btn" href="#projects">Dự án</a>
-          <a className="btn" href="#certs">Chứng chỉ</a>
-          <a className="btn" href="#contact">Liên hệ</a>
-          <button className="btn">Dark mode</button>
-          <a className="btn btnPrimary" href="#contact">Liên hệ</a>
+          <Link className="btn" href="/#blog">Blog</Link>
+          <Link className="btn" href="/#about">Giới thiệu</Link>
+          <Link className="btn" href="/#skills">Kỹ năng</Link>
+          <Link className="btn" href="/#projects">Dự án</Link>
+          <Link className="btn" href="/#certs">Chứng chỉ</Link>
+          <Link className="btn" href="/#contact">Liên hệ</Link>
+
+          <button
+            className="btn"
+            type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label="Toggle theme"
+          >
+            {isDark ? "Light mode" : "Dark mode"}
+          </button>
+
+          <Link className="btn btnPrimary" href="/#contact">Liên hệ</Link>
         </div>
       </div>
     </div>

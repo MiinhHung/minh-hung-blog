@@ -40,7 +40,11 @@ export default function ProjectsGrid() {
               <a className="btn" href={p.source} target="_blank" rel="noreferrer">
                 Source
               </a>
-
+{p.demoVideo ? (
+  <a className="btn btnPrimary" href={p.demoVideo} target="_blank" rel="noreferrer">
+    Video demo
+  </a>
+) : null}
               
             </div>
           </div>
@@ -67,4 +71,5 @@ export default function ProjectsGrid() {
       </div>
     </div>
   );
+  
 }

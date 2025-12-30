@@ -1,19 +1,39 @@
 :root{
   --bg: #070A12;
   --bg2:#0B1020;
-  --panel: rgba(255,255,255,0.06);
+  --panel: rgba(255,255,255,0.07);
   --panel2: rgba(255,255,255,0.08);
   --text: rgba(255,255,255,0.90);
   --muted: rgba(255,255,255,0.62);
-
   --gold: #d8b15a;
   --gold2:#f4d484;
-
   --border: rgba(216,177,90,0.26);
   --border2: rgba(255,255,255,0.10);
   --shadow: 0 24px 70px rgba(0,0,0,0.55);
+}
 
-  --radius: 18px;
+/* LIGHT MODE */
+[data-theme="light"]{
+  --bg: #f3f5fa;
+  --bg2:#e9edf6;
+
+  /* card/panel rõ hơn (ít trong suốt hơn) */
+  --panel: rgba(255,255,255,0.92);
+  --panel2: rgba(255,255,255,0.96);
+
+  /* chữ đậm hơn */
+  --text: rgba(15,18,26,0.92);
+  --muted: rgba(15,18,26,0.72);
+
+  --gold: #b5872a;
+  --gold2:#d6b05a;
+
+  /* viền rõ hơn */
+  --border: rgba(181,135,42,0.30);
+  --border2: rgba(15,18,26,0.14);
+
+  /* shadow rõ hơn để tách card khỏi nền */
+  --shadow: 0 18px 50px rgba(12,14,22,0.18);
 }
 
 *{ box-sizing:border-box; }
@@ -146,7 +166,7 @@ hr.sep{
   display:grid;
   grid-template-columns: 1.35fr 0.65fr;
   gap: 16px;
-  align-items: start;
+  align-items: center;
 }
 @media (max-width: 920px){
   .gridHero{ grid-template-columns: 1fr; }
@@ -157,8 +177,9 @@ hr.sep{
 }
 .avatarImg{
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 4/5;         /* bớt cao hơn để đỡ crop */
   object-fit: cover;
+  object-position: center top; /* ưu tiên giữ phần mặt ở phía trên */
   border-radius: 14px;
   border: 1px solid rgba(255,255,255,0.10);
   filter: saturate(1.05) contrast(1.05);
@@ -810,4 +831,68 @@ hr.sep{
   .heroRightOffset{
     margin-top: 0; /* mobile không cần hạ */
   }
+}
+/* LIGHT MODE readability fixes */
+[data-theme="light"] .card{
+  border-color: rgba(15,18,26,0.14);
+  background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.90));
+}
+
+[data-theme="light"] .card::before{
+  /* giảm glow vàng để khỏi làm “mờ” chữ */
+  background: radial-gradient(700px 240px at 30% 0%, rgba(216,177,90,0.08), transparent 55%);
+}
+
+[data-theme="light"] .small{
+  color: rgba(15,18,26,0.78);
+}
+
+[data-theme="light"] .h2{
+  color: rgba(120,85,20,0.95); /* vàng đậm dễ đọc */
+}
+
+[data-theme="light"] .nav{
+  background: rgba(243,245,250,0.78);
+  border-bottom: 1px solid rgba(15,18,26,0.10);
+}
+
+[data-theme="light"] .btn{
+  background: rgba(255,255,255,0.92);
+  border-color: rgba(15,18,26,0.14);
+  color: rgba(15,18,26,0.90);
+}
+
+[data-theme="light"] .btn:hover{
+  background: rgba(214,176,90,0.22);
+  border-color: rgba(181,135,42,0.35);
+}
+
+[data-theme="light"] .badge{
+  background: rgba(214,176,90,0.22);
+  border-color: rgba(181,135,42,0.30);
+  color: rgba(90,65,18,0.95);
+}
+
+/* tags/chips trên light */
+[data-theme="light"] .tag,
+[data-theme="light"] .chip{
+  background: rgba(15,18,26,0.06);
+  border-color: rgba(15,18,26,0.10);
+  color: rgba(15,18,26,0.75);
+}
+/* Hero left card: tăng chiều cao bằng padding */
+.heroCard .section{
+  padding: 90px 22px;   /* tăng top/bottom */
+}
+
+@media (max-width: 920px){
+  .heroCard .section{
+    padding: 20px 16px;
+  }
+}
+.heroCard{
+  min-height: 360px;
+}
+@media (max-width: 920px){
+  .heroCard{ min-height: auto; }
 }
